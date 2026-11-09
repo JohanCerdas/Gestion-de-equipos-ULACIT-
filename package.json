@@ -1,0 +1,18 @@
+{
+  "name": "ulacit-gestion-equipos",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand",
+    "test:e2e": "playwright test",
+    "test:db": "node scripts/test-db.mjs",
+    "test:concurrency": "node scripts/test-concurrency.mjs",
+    "setup:users": "node --env-file-if-exists=.env.setup scripts/setup-users.mjs"
+  },
+  "dependencies": { "@supabase/supabase-js": "^2.0.0" },
+  "devDependencies": { "@electric-sql/pglite": "^0.3.0", "@playwright/test": "^1.50.0", "esbuild": "^0.25.0", "jest": "^30.0.0", "pg": "^8.13.0" },
+  "jest": { "testEnvironment": "node", "transform": {}, "testMatch": ["**/tests/unit/**/*.test.js"] }
+}
