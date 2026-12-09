@@ -14,6 +14,27 @@ npm run dev
 
 Abra **http://127.0.0.1:4173**. Si ya tiene el servidor abierto, ejecute `npm run build` y recargue. Después de modificar código, vuelva a compilar. No abra con `file://`.
 
+También puede ejecutar **`npm start`** para compilar e iniciar el servidor con un solo comando. El servidor permanece activo hasta detenerlo con Ctrl+C.
+
+## Entrega de QA de la clase
+
+El plan, la matriz de pruebas, los defectos corregidos y los límites están en [docs/QA.md](docs/QA.md). El resultado de cierre está en [docs/QA-RESULTADOS.md](docs/QA-RESULTADOS.md).
+
+Para repetir la verificación completa del portal local:
+
+```powershell
+npx playwright install chromium
+npm run qa
+```
+
+Se genera **`reports/index.html`**, con resumen, cobertura del núcleo e informe de Playwright. `reports/` y `test-results/` son artefactos locales excluidos de Git. Para explorar las pruebas y adjuntos:
+
+```powershell
+npx playwright show-report reports/playwright
+```
+
+QA no cambia los datos de su navegador habitual ni necesita Supabase o red una vez instaladas las dependencias y Chromium. La instalación inicial sí descarga paquetes. Accesibilidad automática y cobertura no garantizan ausencia de defectos.
+
 ## Cuentas locales
 
 | Rol | Carnet | Contraseña |
@@ -64,7 +85,7 @@ Los datos no se sincronizan entre computadoras, perfiles de navegador, puertos u
 3. Cambie al administrador y revise la solicitud. Apruebe, deniegue o proponga otra fecha.
 4. Regrese al usuario y abra **Ver propuesta** para aceptar el periodo alternativo.
 5. Para probar entrega/devolución, cree un préstamo para hoy y apruébelo desde administración.
-6. Cree un usuario en **Usuarios y carnets**, anote el carnet e ingrese con la contraseña elegida: tendrá sus propios registros vacíos.
+6. Cree un usuario en **Usuarios y carnets**, anote el carnet e ingrese con la contraseña elegida: no tendrá solicitudes previas y su historial registrará el alta de la cuenta.
 
 ## Código y pruebas
 

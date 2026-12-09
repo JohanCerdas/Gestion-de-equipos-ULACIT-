@@ -1,5 +1,6 @@
 import { seed, INITIAL_ACCOUNTS } from './seed.js';
-import { ACTIVE, today, validateDates, available, activeCount, requiredText, validateDetails } from './rules.js';
+import { ACTIVE, today, validateDates, available, activeCount, requiredText, validateDetails, validateRequestForResource } from './rules.js';
+import { parseState, readStored, writeStored } from './storage.js';
 export const STORAGE_KEY = 'ulacit-campus-v1';
 const SESSION_KEY = 'ulacit-campus-session-v1';
 const uuid = () => crypto.randomUUID();
@@ -13,33 +14,33 @@ export function createCampusStore(storage = localStorage, session = sessionStora
   let profileId = session.getItem(SESSION_KEY);
   const locked = action => typeof window !== 'undefined' && globalThis.navigator?.locks ? navigator.locks.request(STORAGE_KEY, async () => action()) : action();
   function read() {
-    const raw = storage.getItem(STORAGE_KEY);
+    const raw = readStored(storage, STORAGE_KEY);
     if (!raw) throw new Error('No se encontraron los datos locales. Recargue la página.');
-    const state = JSON.parse(raw);
-    if (state.version !== 1 || !Array.isArray(state.requests) || !Array.isArray(state.profiles)) throw new Error('Los datos locales no son compatibles. No se han sobrescrito.');
-    return state;
+    return parseState(raw);
   }
   const identity = state => { const p = state.profiles.find(p => p.id === profileId && p.active); if (!p) throw new Error('Su carnet está inactivo o la sesión terminó.'); return p; };
   const requireAdmin = state => { const p = identity(state); if (p.role !== 'admin') throw new Error('Esta acción corresponde al administrador.'); return p; };
   const getRequest = (state, id, p) => { const row = state.requests.find(r => r.id === id); if (!row || p.role !== 'admin' && row.user_id !== p.id) throw new Error('Solicitud no encontrada o sin permiso.'); return row; };
   const getResource = (state, id) => { const row = state.resources.find(r => r.id === id); if (!row) throw new Error('Recurso no encontrado.'); return row; };
+  const activeApplicant = (state, row) => { if (!state.profiles.some(p => p.id === row.user_id && p.active)) throw new Error('El carnet del solicitante está deshabilitado.'); };
   const log = (state, row, actor, action, details = '') => state.history.unshift({ id: uuid(), request_id: row.id, resource_id: row.resource_id, user_id: row.user_id, actor_id: actor.id, action, details, at: new Date().toISOString() });
-  const mutate = transform => locked(() => { const state = read(); const result = transform(state); storage.setItem(STORAGE_KEY, JSON.stringify(state)); return result; });
+  const mutate = transform => locked(() => { const state = read(); const result = transform(state); writeStored(storage, STORAGE_KEY, state); return result; });
   return {
     async init() {
       await locked(async () => {
-        if (storage.getItem(STORAGE_KEY)) { read(); return; }
+        if (readStored(storage, STORAGE_KEY)) { read(); return; }
         const profiles = await Promise.all(INITIAL_ACCOUNTS.map(async ({ password, ...p }) => { const salt = uuid(); return { ...p, salt, hash: await hashPassword(password, salt) }; }));
-        storage.setItem(STORAGE_KEY, JSON.stringify(seed(profiles)));
+        writeStored(storage, STORAGE_KEY, seed(profiles));
       });
     },
     async signIn(carnet, password) {
       const p = read().profiles.find(p => p.carnet === String(carnet).trim().toUpperCase() || p.email.toLowerCase() === String(carnet).trim().toLowerCase());
       if (!p || !p.active || await hashPassword(password, p.salt) !== p.hash) throw new Error('Carnet o contraseña incorrectos, o cuenta inactiva.');
-      profileId = p.id; session.setItem(SESSION_KEY, p.id); return cleanProfile(p);
+      try { session.setItem(SESSION_KEY, p.id); } catch { throw new Error('No se puede guardar la sesión. Habilite los datos del sitio.'); }
+      profileId = p.id; return cleanProfile(p);
     },
     signOut() { profileId = null; session.removeItem(SESSION_KEY); },
-    session() { if (!profileId) return null; try { return cleanProfile(identity(read())); } catch { this.signOut(); return null; } },
+    session() { if (!profileId) return null; const state = read(); if (!state.profiles.some(p => p.id === profileId && p.active)) { this.signOut(); return null; } return cleanProfile(identity(state)); },
     load() {
       const state = read(), p = identity(state);
       return { profile: cleanProfile(p), resources: state.resources, profiles: state.profiles.filter(row => p.role === 'admin' || row.id === p.id).map(cleanProfile), requests: state.requests.filter(r => p.role === 'admin' || r.user_id === p.id), history: state.history.filter(r => p.role === 'admin' || r.user_id === p.id) };
@@ -75,6 +76,9 @@ export function createCampusStore(storage = localStorage, session = sessionStora
         log(state, row, p, 'Solicitud denegada', row.note); return;
       }
       if (decision === 'approve') {
+        if (row.status === 'approved') throw new Error('Esta solicitud ya está aprobada.');
+        activeApplicant(state, row);
+        validateRequestForResource(getResource(state, row.resource_id), row);
         validateDates(row.start, row.end);
         if (row.status === 'proposed') throw new Error('La fecha alternativa debe ser aceptada por el usuario.');
         if (!available(state, row.resource_id, row, row.id)) throw new Error('Ya no hay disponibilidad para esas fechas. Proponga otro periodo.');
@@ -82,6 +86,8 @@ export function createCampusStore(storage = localStorage, session = sessionStora
         log(state, row, p, 'Solicitud aprobada', row.note); return;
       }
       if (decision === 'propose') {
+        activeApplicant(state, row);
+        validateRequestForResource(getResource(state, row.resource_id), row);
         validateDates(input.start, input.end);
         if (!available(state, row.resource_id, input, row.id)) throw new Error('El recurso tampoco está disponible para la fecha alternativa.');
         row.proposal = { start: input.start, end: input.end, note: requiredText(input.note, 'Mensaje para el usuario') };
@@ -94,6 +100,7 @@ export function createCampusStore(storage = localStorage, session = sessionStora
       const p = identity(state), row = getRequest(state, id, p);
       if (p.id !== row.user_id || row.status !== 'proposed' || !row.proposal) throw new Error('No hay una propuesta pendiente para su cuenta.');
       if (accept) {
+        validateRequestForResource(getResource(state, row.resource_id), row);
         validateDates(row.proposal.start, row.proposal.end);
         if (!available(state, row.resource_id, row.proposal, row.id)) throw new Error('La fecha propuesta ya no está disponible. Contacte al administrador.');
         row.start = row.proposal.start; row.end = row.proposal.end; row.status = 'approved';
@@ -103,6 +110,8 @@ export function createCampusStore(storage = localStorage, session = sessionStora
     async deliver(id, responsible) { return mutate(state => {
       const p = requireAdmin(state), row = getRequest(state, id, p), resource = getResource(state, row.resource_id);
       if (row.status !== 'approved' || row.type !== 'loan') throw new Error('Solo se entregan préstamos aprobados.');
+      activeApplicant(state, row);
+      validateRequestForResource(resource, row);
       if (resource.status !== 'available' || !available(state, resource.id, row, row.id)) throw new Error('El equipo no está disponible para entregar.');
       if (today() < row.start || today() > row.end) throw new Error('La entrega debe realizarse dentro de las fechas aprobadas.');
       row.responsible = requiredText(responsible, 'Responsable', 120); row.delivered_at = today(); row.status = 'checked_out';
@@ -127,6 +136,7 @@ export function createCampusStore(storage = localStorage, session = sessionStora
       const capacity = ['rooms', 'classrooms', 'events'].includes(input.category) ? Number(input.capacity) : 0;
       if (!Number.isInteger(capacity) || capacity < 0 || capacity > 1000 || ['rooms', 'classrooms', 'events'].includes(input.category) && capacity < 1) throw new Error('Indique una capacidad entre 1 y 1000.');
       if (resource && resource.category !== input.category && state.requests.some(r => r.resource_id === resource.id && ACTIVE.includes(r.status))) throw new Error('No puede cambiar la categoría de un recurso con solicitudes activas.');
+      if (capacity && state.requests.some(r => r.resource_id === resource?.id && ACTIVE.includes(r.status) && r.attendees > capacity)) throw new Error('La capacidad no puede ser menor que el aforo de una solicitud activa.');
       if (!resource) { resource = { id: uuid() }; state.resources.push(resource); }
       Object.assign(resource, { code, name: requiredText(input.name, 'Nombre', 120), category: input.category, location: requiredText(input.location, 'Ubicación', 120), description: String(input.description || '').trim().slice(0, 1000), status: input.status, capacity });
       state.history.unshift({ id: uuid(), user_id: p.id, actor_id: p.id, resource_id: resource.id, action: 'Recurso actualizado', details: resource.name, at: new Date().toISOString() });
@@ -136,14 +146,16 @@ export function createCampusStore(storage = localStorage, session = sessionStora
       if (password.length < 8) throw new Error('La contraseña debe tener al menos 8 caracteres.');
       const salt = uuid(), hash = await hashPassword(password, salt);
       return mutate(state => {
-        requireAdmin(state);
+        const actor = requireAdmin(state);
         const email = requiredText(input.email, 'Correo', 254).toLowerCase();
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('Ingrese un correo válido.');
         if (state.profiles.some(p => p.email.toLowerCase() === email)) throw new Error('Ya existe una cuenta con ese correo.');
         const year = today().slice(0, 4); let sequence = 1, carnet;
         do { carnet = `UL-${year}-${String(sequence++).padStart(4, '0')}`; } while (state.profiles.some(p => p.carnet === carnet));
         const user = { id: uuid(), carnet, name: requiredText(input.name, 'Nombre', 120), email, role: 'user', active: true, salt, hash };
-        state.profiles.push(user); return cleanProfile(user);
+        state.profiles.push(user);
+        state.history.unshift({ id: uuid(), user_id: user.id, actor_id: actor.id, action: 'Usuario creado', details: user.carnet, at: new Date().toISOString() });
+        return cleanProfile(user);
       });
     },
     async setUserActive(id, active) { return mutate(state => {

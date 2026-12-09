@@ -9,13 +9,16 @@ export function toast(message, error = false) {
 }
 export function modal(title, body, onSubmit) {
   const dialog = document.querySelector('#modal');
+  const opener = document.activeElement;
+  dialog.onclose = () => { if (opener?.isConnected) opener.focus(); else document.querySelector('#main')?.focus(); };
   dialog.innerHTML = `<form><div class="modal-heading"><h2 id="modal-title">${escape(title)}</h2><button type="button" class="icon-button" data-close aria-label="Cerrar">×</button></div>${body}<p class="form-error" role="alert"></p><footer><button type="button" class="button secondary" data-close>Volver</button><button class="button" type="submit">Guardar</button></footer></form>`;
   dialog.querySelectorAll('[data-close]').forEach(b => b.onclick = () => dialog.close());
   dialog.querySelector('form').onsubmit = async event => {
     event.preventDefault(); const button = dialog.querySelector('[type=submit]'); button.disabled = true;
     const form = event.currentTarget;
+    dialog.querySelector('.form-error').textContent = '';
     try { await onSubmit(Object.fromEntries(new FormData(form))); dialog.close(); }
-    catch (error) { dialog.querySelector('.form-error').textContent = error.message; }
+    catch (error) { const notice=dialog.querySelector('.form-error');notice.textContent = error.message;notice.setAttribute('tabindex','-1');notice.focus(); }
     finally { button.disabled = false; }
   };
   dialog.showModal();

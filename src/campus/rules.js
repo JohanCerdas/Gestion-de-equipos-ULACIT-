@@ -1,4 +1,5 @@
 export const ACTIVE = ['pending', 'approved', 'proposed', 'checked_out'];
+export const EQUIPMENT = ['computers', 'headphones', 'chargers'];
 export const STATE_LABELS = { pending: 'Pendiente', approved: 'Aprobada', proposed: 'Fecha alternativa', rejected: 'Denegada', cancelled: 'Cancelada', checked_out: 'En préstamo', completed: 'Finalizada' };
 export const CATEGORY_LABELS = { computers: 'Computadoras', headphones: 'Audífonos', chargers: 'Cargadores', rooms: 'Salas', classrooms: 'Aulas', events: 'Eventos', parking: 'Parqueos de emergencia' };
 export const dateFromInstant = value => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Costa_Rica', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(value));
@@ -33,4 +34,8 @@ export function validateDetails(resource, input) {
     if (purpose.length < 10) throw new Error('Explique el motivo de emergencia con al menos 10 caracteres.');
   }
   return details;
+}
+export function validateRequestForResource(resource, row) {
+  if (row.type === 'loan' && !EQUIPMENT.includes(resource.category)) throw new Error('Este recurso no admite préstamos.');
+  return validateDetails(resource, row);
 }
