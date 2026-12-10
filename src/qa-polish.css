@@ -1,0 +1,57 @@
+/* Cierre de accesibilidad: tipografía, contraste, controles y reflujo. */
+body{font-size:1rem}
+.campus-main,.campus-login-main{line-height:1.6}
+.campus-heading>div>p:last-child,.campus-welcome p,.campus-login-card>p{font-size:.9375rem}
+.campus-sidebar nav a,.sidebar-logout,.campus-topbar>strong,.button,.button.compact,.text-button,
+.resource-card-actions .button,.request-actions .text-button,.request-actions .button,
+.catalog-categories>button,.category-shortcuts strong,.campus-metric>div>span,
+.campus-panel-title h2,.campus-panel-title>a,.campus-main td,.campus-main td strong,.campus-main th,
+.campus-status,.resource-state,.request-tabs button,.campus-date-filters label,
+.campus-date-filters>label:not(.checkbox),.campus-date-filters .checkbox,label,
+.campus-login-card form label,dialog label,.request-cap,.request-cap>strong,.loan-summary{font-size:.875rem}
+input,select,textarea,.campus-login-card input,dialog input,dialog select,dialog textarea{font-size:1rem;min-height:44px}
+.form-grid input[type=date],.campus-date-filters label input,.history-filters input[type=date]{font-size:.9375rem}
+.campus-search>input::placeholder,input::placeholder,textarea::placeholder{font-size:.875rem;color:#776b80}
+.code,.resource-picture>span,.local-strip,.portal-label,.sidebar-support small,.sidebar-support>span,
+.preview-info>small,.preview-info>span,.campus-metric small,.limit-content>small,.catalog-tip p,
+.campus-main td small,.resource-card-body>p,.resource-location,.resource-capacity,.campus-footer,
+.login-kicker,.login-footnote,.local-explanation>p,.local-explanation strong,.local-accounts summary,
+.local-accounts>div,.local-accounts>div>strong,.local-accounts>div>code,.local-accounts>p,
+.topbar-person small,.topbar-person strong,.role-chip,.filter-caption,.catalog-categories>button>span,
+.form-footnote,.review-summary p,.review-summary span,.request-timeline small,
+.digital-card-bottom,.digital-card-top>span,.digital-card-number>span,.digital-card-person small,
+.digital-card-person p,.card-help>small,.card-help p,.card-help li,.loan-dates span,.loan-dates strong,
+.loan-identity p,.request-note,.period-indicator,.results-heading>span,.event-info p,.action-notice p{font-size:.75rem}
+.preview-info>strong,.resource-card-body h3,.loan-identity h3{font-size:1rem}
+.login-kicker,.password-field button,.topbar-person small,.resource-summary>div,
+.campus-metric small,.resource-capacity,.catalog-categories>button>span,
+.request-tabs button,.request-tabs span,.results-heading>span,.form-footnote,.loan-identity p,
+.review-summary,.proposal-highlight>p,.proposal-highlight>span,.request-timeline strong,
+.request-timeline small,.loan-overdue,.returned-info,.returned-info small{color:#6d517e}
+.login-brand-copy .eyebrow,.login-brand-panel>small,.sidebar-support small{color:#c7afd8}
+.campus-status.pending{color:#80530f}.campus-status.approved{color:#286440}
+.campus-status.completed{color:#366447}.campus-status.checked_out{color:#415586}
+.campus-status.rejected{color:#a02d43}.campus-status.proposed{color:#70418f}
+.campus-status.cancelled{color:#695775}.resource-state.free{color:#286440}
+.resource-state.busy{color:#87531d}.password-field button{font-size:.75rem;min-height:34px}
+.request-actions{gap:12px}.button{min-height:44px}.resource-card-actions{flex-wrap:wrap}
+.campus-date-filters{gap:14px}.campus-date-filters>label:not(.checkbox){min-width:160px}
+.campus-date-filters .checkbox{white-space:normal}.resource-code-row{align-items:flex-start;flex-wrap:wrap}
+.campus-resource-grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.resource-card-body>p{min-height:0}.request-tabs{gap:24px}.request-tabs button{min-height:44px}
+.topbar-person strong{max-width:220px}.sidebar-logout{min-height:50px}
+.category-shortcuts{grid-template-columns:repeat(auto-fill,minmax(205px,1fr))}
+.campus-sidebar{width:250px}.campus-workspace{margin-left:250px}
+.catalog-layout{grid-template-columns:210px minmax(0,1fr)}
+.campus-panel-title{flex-wrap:wrap}.loan-grid{grid-template-columns:repeat(auto-fit,minmax(355px,1fr))}
+.form-resource strong,.review-summary>strong{font-size:1rem}
+select{appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 7 5 5 5-5' fill='none' stroke='%236d517e' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:18px;background-position:right 10px center}
+.campus-login-card{max-width:420px}.local-accounts>div{gap:12px}
+:focus-visible{outline:3px solid #7c36aa;outline-offset:3px}
+.campus-main:focus,.form-error:focus{outline:none}
+.campus-main .eyebrow{font-size:.75rem;color:#735181}
+.limit-content>strong>span{color:#80628e}
+.form-resource small{color:#6d517e;font-size:.75rem}
+@media(max-width:1100px){.campus-sidebar{width:225px}.campus-workspace{margin-left:225px}.campus-main{padding:25px}.catalog-layout{grid-template-columns:1fr}.catalog-categories{display:flex;overflow:auto;gap:8px}.catalog-categories h2,.catalog-tip{display:none}.catalog-categories>button{width:auto;flex-shrink:0;min-height:44px}.catalog-categories>button>span{display:none}.home-columns{grid-template-columns:1fr}.campus-metrics{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.campus-sidebar{width:250px}.campus-workspace{margin-left:0}.campus-main{padding:22px 16px}.campus-topbar>strong{font-size:.8125rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:115px;min-width:0}.topbar-person{max-width:72px}.topbar-person strong{font-size:.75rem}.role-chip{font-size:.75rem}.campus-avatar{display:none}.topbar-account{gap:6px}.campus-metric{flex-direction:column;padding:16px;gap:9px}.metric-icon{width:36px;height:36px}.campus-metric>div>span{font-size:.875rem}.campus-metric small{font-size:.75rem}.campus-welcome .eyebrow{font-size:.75rem}.campus-resource-grid{grid-template-columns:1fr}.campus-date-filters>label:not(.checkbox){min-width:0;width:calc(50% - 7px)}.campus-date-filters>button{width:100%}.campus-date-filters .checkbox{margin:0;min-height:36px}.campus-resource-card .button{font-size:.875rem}.category-shortcuts{grid-template-columns:1fr}.preview-info>strong{font-size:.875rem}.preview-info>small,.preview-info>span,.request-preview>.campus-status{font-size:.75rem}.request-preview>.campus-status{margin-left:67px}.loan-grid{grid-template-columns:minmax(0,1fr)}.request-cap{align-items:center;flex-wrap:wrap}.history-filters>label:not(.campus-search){min-width:105px}.digital-card-bottom{flex-wrap:wrap;gap:10px}.digital-card-top{flex-wrap:wrap}.digital-card-person{align-items:flex-start}.digital-card-person>span{display:none}.form-grid{grid-template-columns:1fr}.form-grid input[type=date]{padding:10px 12px}.local-strip{flex-wrap:wrap;font-size:.75rem;gap:5px 12px}.catalog-filters .button,.simple-search-form .button{font-size:.875rem}.catalog-search-row{flex-wrap:wrap}.catalog-search-row>.campus-search{min-width:180px}.campus-main .eyebrow{font-size:.75rem}.local-accounts>div>code{margin-left:0}.campus-login-main{padding:28px 22px}.campus-login-card>p{font-size:.9375rem}.campus-footer{font-size:.75rem}.sidebar-support{padding-top:20px}.loan-dates{grid-template-columns:1fr;gap:13px}.loan-dates>div+div{border:0;padding-left:0}.loan-dates strong{font-size:.875rem}.resource-card-actions .button{flex-basis:110px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}

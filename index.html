@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#30164c">
+  <meta name="description" content="Proyecto académico local: solicitudes, reservas y préstamos de recursos del campus ULACIT.">
+  <title>Recursos del campus · ULACIT</title>
+  <link rel="stylesheet" href="./src/styles.css">
+  <link rel="stylesheet" href="./src/campus.css">
+  <link rel="stylesheet" href="./src/qa-polish.css">
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <div id="app"><main id="main" class="loading" aria-live="polite">Cargando portal…</main></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <script type="module" src="./src/campus/portal.js"></script>
+</body>
+</html>

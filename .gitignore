@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.test-dist/
+playwright-report/
+test-results/
+.env*
+!.env.example
+config.local.js
+.setup/
+reports/
+*.log

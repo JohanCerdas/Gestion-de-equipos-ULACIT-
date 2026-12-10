@@ -1,0 +1,43 @@
+{
+  "name": "ulacit-gestion-equipos",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "start": "npm run build && npm run dev",
+    "build": "node scripts/build.mjs",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand",
+    "test:e2e": "playwright test",
+    "test:coverage": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --coverage",
+    "qa": "node scripts/qa.mjs",
+    "test:db": "node scripts/test-db.mjs",
+    "test:concurrency": "node scripts/test-concurrency.mjs",
+    "setup:users": "node --env-file-if-exists=.env.setup scripts/setup-users.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.0.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@electric-sql/pglite": "^0.3.0",
+    "@playwright/test": "^1.50.0",
+    "esbuild": "^0.25.0",
+    "jest": "^30.0.0",
+    "pg": "^8.13.0"
+  },
+  "overrides": { "glob": "^15.0.3", "minimatch": "^11.0.12" },
+  "jest": {
+    "coverageProvider": "v8",
+    "collectCoverageFrom": ["src/campus/rules.js", "src/campus/store.js", "src/campus/storage.js", "src/campus/routes.js"],
+    "coverageDirectory": "reports/coverage",
+    "coverageReporters": ["text", "html", "json-summary"],
+    "coverageThreshold": { "global": { "lines": 90, "statements": 90, "functions": 90, "branches": 80 } },
+    "testEnvironment": "node",
+    "transform": {},
+    "testMatch": [
+      "**/tests/unit/**/*.test.js"
+    ]
+  }
+}
