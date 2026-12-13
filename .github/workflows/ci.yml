@@ -20,10 +20,11 @@ jobs:
       - run: npm run check
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      - run: npm run test:db
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
           name: evidencia-playwright
           path: |
-            playwright-report/
+            reports/playwright/
             test-results/

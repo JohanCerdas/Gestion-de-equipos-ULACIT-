@@ -8,3 +8,9 @@ test-results/
 playwright-report/
 *.local
 .DS_Store
+
+.test-dist/
+reports/
+config.local.js
+.setup/
+*.log

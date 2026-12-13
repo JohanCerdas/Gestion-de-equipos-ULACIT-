@@ -1,31 +1,9 @@
-# Base de datos: esquema inicial propuesto
+# Base de datos
 
-La migración no se ha aplicado a un servicio real. No se dispone de un proyecto Supabase ni de sus credenciales en este checkout. Validar en desarrollo antes de considerarla aprobada.
+La migración activa es `migrations/202611030001_initial.sql`, aportada por Fabricio. Incluye tablas, RLS y funciones transaccionales para equipos, reservas, préstamos, devoluciones e historial.
 
-## Decisiones
+El esquema anterior se conserva íntegro en `archive/202611080001_initial_schema.sql` como referencia. No se ejecutan ambos porque crean tablas equivalentes con estructuras distintas. Esta organización sirve para una base nueva: una instalación que ya haya aplicado el esquema anterior requiere una migración de actualización específica, no volver a ejecutar el esquema inicial.
 
-- `equipment.condition` representa condición física, no disponibilidad por horario.
-- Intervalos `[inicio, fin)`: dos reservas consecutivas están permitidas.
-- PostgreSQL impide traslapes con una restricción de exclusión, incluso ante concurrencia.
-- Solo hay un préstamo activo por equipo y una devolución por préstamo.
-- RLS en todas las tablas. Usuarios leen sus propios movimientos; administradores pueden leer todo.
-- El usuario no puede asignarse el rol administrador mediante metadatos ni actualizar `role`. El primer administrador se asigna desde una sesión administrativa de confianza.
-- No se concede escritura directa sobre reservas, préstamos, devoluciones ni historial. Las futuras RPC deben validar y escribir todo en una sola transacción.
+`npm run test:db` ejecuta 41 comprobaciones sobre PostgreSQL embebido (PGlite), simulando `auth.users` y `auth.uid()`. Verifica restricciones, aislamiento por usuario, permisos, transiciones y rollback. No sustituye pruebas de tokens, red ni concurrencia real en Supabase.
 
-## Trabajo de Johan: siguiente migración
-
-Implementar y probar RPC `create_reservation`, `cancel_reservation`, `update_reservation`, `checkout_equipment`, `return_equipment`.
-
-1. Verificar `auth.uid()` y rol dentro de cada RPC; no confiar en IDs de usuario enviados por el navegador.
-2. Bloquear equipo/reserva/préstamo con `FOR UPDATE` en un orden consistente.
-3. Verificar que el equipo de préstamo y su responsable coincidan con la reserva. Las llaves foráneas por sí solas no verifican esa correspondencia.
-4. Validar fechas, mantenimiento, préstamos abiertos y transiciones. En producción usar la hora del servidor.
-5. Registrar historial en la misma transacción; no aceptar eventos arbitrarios del cliente.
-6. Usar `search_path = ''` y referencias calificadas en funciones `SECURITY DEFINER`; revocar ejecución pública y otorgarla solo a `authenticated`.
-7. Probar dos solicitudes simultáneas, roles separados y rollback ante fallo.
-
-## Verificación pendiente
-
-Aplicación limpia de migraciones, pruebas RLS con usuario A/B/administrador, concurrencia real, transiciones atómicas y pruebas de integración. Los tests JavaScript de la demo no sustituyen estas pruebas.
-
-La demo utiliza nombres visibles para facilitar la presentación. En producción `user_id` proviene de Supabase Auth; no se reserva escribiendo libremente el nombre de otra persona.
+Las pantallas siguen utilizando almacenamiento local independiente. No se aplicó SQL ni se crearon usuarios en un servicio remoto. La conexión de los dos módulos al backend y la unificación de sus modelos son trabajo pendiente.

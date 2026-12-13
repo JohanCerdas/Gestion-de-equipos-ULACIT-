@@ -15,15 +15,18 @@ Abrir la dirección local que muestra Vite. En VS Code también se puede ejecuta
 
 ## Estado de esta entrega
 
-- Preview responsive con datos ficticios y almacenamiento local en el navegador.
-- Crear y cancelar reservas; validación de traslapes y horarios consecutivos.
-- Registrar entrega durante el intervalo reservado y devolución en buen estado o con daños.
-- Historial y exportación CSV.
-- Lógica de dominio separada, 14 pruebas Jest y 4 recorridos Playwright.
-- ESLint, Prettier, Vite y workflows de validación y GitHub Pages.
-- Migración inicial propuesta con tablas, restricciones y RLS para Supabase.
+El panel original permanece en `/index.html`: catálogo, reservas por hora, préstamos, devoluciones, historial y exportación CSV.
 
-**Pendiente:** autenticación real, CRUD de equipos, edición de reservas, adaptador Supabase y RPC transaccionales. La migración no se ha ejecutado contra una base real. La demo no es un sistema de producción.
+El menú **Solicitudes del campus** abre `/campus.html`, con el aporte de Fabricio: acceso con carnet, solicitudes por día, revisión administrativa, fechas alternativas, espacios, eventos, parqueo de emergencia y administración de recursos. El enlace superior permite regresar al panel original.
+
+Ambas pantallas se ejecutan con `npm run dev` y se publican juntas con `npm run build`. Sus datos locales se guardan por separado para conservar las reglas por hora y por día: una operación de un módulo no modifica el otro.
+
+Cuentas ficticias del portal del campus:
+
+- Administrador: `UL-ADM-0001` / `Admin2026!`.
+- Usuario: `UL-2026-0001` / `Usuario2026!`.
+
+**Pendiente:** conectar las pantallas a Supabase y a autenticación real. Las cuentas y datos actuales son locales al navegador. Se incorporaron las RPC y pruebas SQL de Fabricio, pero no se ha desplegado una base remota.
 
 ## Validación
 
@@ -32,6 +35,7 @@ npm run format:check
 npm run check
 npx playwright install chromium
 npm run test:e2e
+npm run test:db
 ```
 
 ## Flujo de trabajo: solo develop y main
@@ -50,7 +54,7 @@ npm run test:e2e
 - [Arquitectura y límites de la demo](docs/arquitectura.md)
 - [Plan del equipo y criterios de entrega](docs/plan-equipo.md)
 - [Puesta en marcha y configuración remota](docs/puesta-en-marcha.md)
-- [Base de datos y RPC pendientes](supabase/README.md)
+- [Base de datos y pruebas SQL](supabase/README.md)
 
 ## Integridad académica
 

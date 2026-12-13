@@ -33,3 +33,7 @@ El cliente Supabase está preparado en `src/services/supabase-client.js`, pero n
 ## Separación siguiente
 
 Extraer vistas y eventos de `main.js` a `src/modules/auth`, `equipos`, `reservas`, `prestamos`, `devoluciones` e `historial`. Cada integrante trabaja en su carpeta y pide a Johan integrar la navegación compartida. Evitar PR simultáneos sobre el mismo archivo principal.
+
+## Integración del portal del campus
+
+Véase el README para las dos entradas de Vite: `index.html` conserva el panel por horario y `campus.html` carga el portal por día de Fabricio. Los estilos y almacenes permanecen separados. La migración original quedó archivada; el esquema activo con RPC y sus límites se describe en `supabase/README.md`.

@@ -5,14 +5,20 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "vite build",
+    "build": "node scripts/build-all.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "test:e2e": "playwright test",
-    "check": "npm run lint && npm run test && npm run build"
+    "check": "npm run lint && npm run test && npm run build",
+    "start": "npm run dev",
+    "test:coverage": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --coverage",
+    "qa": "node scripts/qa.mjs",
+    "test:db": "node scripts/test-db.mjs",
+    "test:concurrency": "node scripts/test-concurrency.mjs",
+    "setup:users": "node --env-file-if-exists=.env.setup scripts/setup-users.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.0",
@@ -25,6 +31,15 @@
     "globals": "^17.14.0",
     "jest": "^30.5.2",
     "prettier": "^3.9.10",
-    "vite": "^8.3.6"
+    "vite": "^8.3.6",
+    "@axe-core/playwright": "^4.14.1",
+    "@electric-sql/pglite": "^0.3.0",
+    "esbuild": "^0.28.0",
+    "pg": "^8.13.0"
+  },
+  "overrides": {
+    "glob": "^15.0.3",
+    "minimatch": "^11.0.12",
+    "cross-spawn": "^7.1.0"
   }
 }

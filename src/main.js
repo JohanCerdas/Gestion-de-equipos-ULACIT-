@@ -143,7 +143,7 @@ function render() {
       <a class="brand" href="#dashboard"><span class="brand-mark">U<span>◆</span></span><span>ULACIT<small>GESTIÓN DE EQUIPOS</small></span></a>
       <div class="workspace">${icon('graduation-cap')}<div>Campus universitario<small>Centro de recursos</small></div><span class="online-dot"></span></div>
       <p class="nav-label">ESPACIO DE TRABAJO</p>
-      <nav>${navItem('dashboard', 'Vista general', 'layout-dashboard')}${navItem('equipos', 'Equipos', 'laptop', state.equipment.length)}${navItem('reservas', 'Reservas', 'calendar-days')}${navItem('prestamos', 'Préstamos', 'arrow-left-right')}${navItem('historial', 'Historial', 'history')}</nav>
+      <nav>${navItem('dashboard', 'Vista general', 'layout-dashboard')}${navItem('equipos', 'Equipos', 'laptop', state.equipment.length)}${navItem('reservas', 'Reservas', 'calendar-days')}${navItem('prestamos', 'Préstamos', 'arrow-left-right')}${navItem('historial', 'Historial', 'history')}<a class="nav-link" href="./campus.html">${icon('calendar-days')}<span>Solicitudes del campus</span></a></nav>
       <div class="sidebar-bottom"><div class="support-card">${icon('shield-check')}<strong>Gestión institucional</strong><p>Control de reservas,<br/>préstamos y devoluciones.</p></div>${navItem('configuracion', 'Configuración', 'settings')}<div class="profile"><span class="avatar">JC</span><div>Johan Cerdas<small>Administrador · Demo</small></div><span class="profile-dot"></span></div></div>
     </aside>
     <div class="sidebar-overlay" data-action="menu"></div>
