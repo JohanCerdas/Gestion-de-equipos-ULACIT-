@@ -119,9 +119,13 @@ export function createCampusStore(storage = localStorage, session = sessionStora
     }); },
     async finish(id, condition = 'good', observations = '') { return mutate(state => {
       const p = requireAdmin(state), row = getRequest(state, id, p);
-      if (row.status !== 'checked_out' && !(row.status === 'approved' && row.type === 'reservation' && row.end <= today())) throw new Error('El préstamo debe estar entregado o la reserva debe haber finalizado.');
+      if (row.status !== 'checked_out' && !(row.status === 'approved' && row.type === 'reservation' && row.end < today())) throw new Error('El préstamo debe estar entregado o la reserva debe haber finalizado.');
       if (!['good', 'damaged'].includes(condition)) throw new Error('Seleccione una condición válida.');
-      const loan = row.status === 'checked_out'; row.status = 'completed'; row.returned_at = today(); row.condition = condition; row.observations = String(observations).trim().slice(0, 1000);
+      const loan = row.status === 'checked_out';
+      const notes = loan && condition === 'damaged'
+        ? requiredText(observations, 'Descripción del daño', 1000)
+        : String(observations).trim().slice(0, 1000);
+      row.status = 'completed'; row.returned_at = today(); row.condition = condition; row.observations = notes;
       if (loan && condition === 'damaged') getResource(state, row.resource_id).status = 'maintenance';
       log(state, row, p, loan ? 'Devolución registrada' : 'Reserva finalizada', row.observations || 'Sin observaciones');
     }); },

@@ -70,6 +70,9 @@ test('entrega, devolución con daños, doble devolución y mantenimiento',async(
   const {api}=await setup();const id=await api.saveRequest(input('laptop-02',0));await api.signIn('UL-ADM-0001','Admin2026!');
   await api.review(id,'approve');await api.deliver(id,'Fabricio Sánchez');
   await expect(api.deliver(id,'Fabricio Sánchez')).rejects.toThrow();
+  const before = api.load();
+  await expect(api.finish(id,'damaged','   ')).rejects.toThrow('Descripción del daño');
+  expect(api.load()).toEqual(before);
   await api.finish(id,'damaged','Carcasa dañada');await expect(api.finish(id,'good')).rejects.toThrow();
   expect(api.load().resources.find(r=>r.id==='laptop-02').status).toBe('maintenance');
   await api.signIn('UL-2026-0001','Usuario2026!');await expect(api.saveRequest(input('laptop-02',4))).rejects.toThrow('mantenimiento');

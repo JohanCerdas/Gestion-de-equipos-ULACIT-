@@ -94,7 +94,7 @@ function requestActions(r) {
   if (isAdmin()) {
     if (['pending','proposed','approved'].includes(r.status)) html += button('review', r.id, r.status === 'pending' ? 'Revisar' : 'Gestionar', 'button compact');
     if (r.status === 'approved' && r.type === 'loan') html += button('deliver', r.id, 'Entregar');
-    if (r.status === 'approved' && r.type === 'reservation' && r.end <= today()) html += button('finish', r.id, 'Finalizar');
+    if (r.status === 'approved' && r.type === 'reservation' && r.end < today()) html += button('finish', r.id, 'Finalizar');
     if (r.status === 'checked_out') html += button('return', r.id, 'Devolver');
   } else {
     if (r.status === 'proposed') html += button('proposal', r.id, 'Ver propuesta', 'button compact');
@@ -191,7 +191,7 @@ function action(key,id) {
   }
   if(key==='cancel'){modal('Cancelar solicitud',`<p>¿Desea cancelar la solicitud de <strong>${e(resource(row.resource_id).name)}</strong>?</p><p class="muted">El registro y sus movimientos se conservarán en el historial.</p>`,async()=>run(()=>store.cancel(id),'Solicitud cancelada.'));document.querySelector('#modal [type=submit]').textContent='Cancelar solicitud';return;}
   if(key==='deliver'){modal('Registrar entrega',`<div class="notice">${e(resource(row.resource_id).name)} · ${rangeLabel(row)}</div>${field('responsible','Persona que recibe el equipo','text',person(row.user_id)?.name||'','maxlength="120"')}`,async v=>run(()=>store.deliver(id,v.responsible),'Entrega registrada.'));return;}
-  if(key==='return'||key==='finish'){modal(key==='return'?'Registrar devolución':'Finalizar reserva',`<div class="notice">${e(resource(row.resource_id).name)}</div>${key==='return'?select('condition','Condición del equipo',[['good','Buena condición'],['damaged','Con daños']]):''}<label>Observaciones<textarea name="observations" maxlength="1000"></textarea></label>${key==='return'?'<p class="muted small">Si registra daños, el recurso pasa a mantenimiento.</p>':''}`,async v=>run(()=>store.finish(id,v.condition||'good',v.observations),'Registro finalizado.'));return;}
+  if(key==='return'||key==='finish'){modal(key==='return'?'Registrar devolución':'Finalizar reserva',`<div class="notice">${e(resource(row.resource_id).name)}</div>${key==='return'?select('condition','Condición del equipo',[['good','Buena condición'],['damaged','Con daños']]):''}<label>Observaciones<textarea name="observations" maxlength="1000"></textarea></label>${key==='return'?'<p class="muted small">Si registra daños, describa el problema en Observaciones. El recurso pasará a mantenimiento.</p>':''}`,async v=>run(()=>store.finish(id,v.condition||'good',v.observations),'Registro finalizado.'));return;}
   if(key==='toggle-user'){const p=person(id);modal(p.active?'Deshabilitar carnet':'Habilitar carnet',`<p>${e(p.name)} · <strong>${e(p.carnet)}</strong></p><p>${p.active?'No podrá iniciar sesión ni crear nuevas solicitudes. Sus registros se conservarán.':'Podrá iniciar sesión y enviar solicitudes nuevamente.'}</p>`,async()=>run(()=>store.setUserActive(id,!p.active),'Vigencia del carnet actualizada.'));}
 }
 function hashNavigate(hash) {

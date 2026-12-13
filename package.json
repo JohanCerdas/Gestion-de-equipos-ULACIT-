@@ -5,8 +5,8 @@
   "engines": { "node": ">=22" },
   "type": "module",
   "scripts": {
-    "dev": "node scripts/serve.mjs",
-    "start": "npm run build && npm run dev",
+    "dev": "npm run build && node scripts/serve.mjs",
+    "start": "npm run dev",
     "build": "node scripts/build.mjs",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand",
     "test:e2e": "playwright test",

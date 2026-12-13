@@ -20,6 +20,20 @@ describe('QA-FE fechas: particiones y valores límite',()=>{
   test.each([1,100])('QA-AF-02 límites de aforo válidos %s',attendees=>expect(validateDetails({category:'events',capacity:100},{purpose:'Actividad',title:'Evento',attendees}).attendees).toBe(attendees));
 });
 describe('QA-ES transiciones y permisos locales',()=>{
+  test('una reserva de día completo no finaliza durante su último día',async()=>{
+    const {api,storage}=await setup('admin');
+    const state=JSON.parse(storage.getItem(STORAGE_KEY));
+    const row=state.requests.find(r=>r.id==='request-003');
+    row.start=today();row.end=today();row.status='approved';row.type='reservation';
+    storage.setItem(STORAGE_KEY,JSON.stringify(state));
+    const before=storage.getItem(STORAGE_KEY);
+    await expect(api.finish(row.id)).rejects.toThrow('reserva debe haber finalizado');
+    expect(storage.getItem(STORAGE_KEY)).toBe(before);
+    row.start=addDays(-1);row.end=addDays(-1);
+    storage.setItem(STORAGE_KEY,JSON.stringify(state));
+    await api.finish(row.id);
+    expect(api.load().requests.find(r=>r.id===row.id).status).toBe('completed');
+  });
   test('QA-ES-01 editar conserva cupo; cambiar recurso requiere disponibilidad; aprobada no se edita',async()=>{
     const {api}=await setup();const id=await api.saveRequest(request());
     await api.saveRequest({...request(),id,purpose:'Motivo actualizado'});

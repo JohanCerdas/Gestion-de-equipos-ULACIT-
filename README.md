@@ -1,6 +1,6 @@
 ﻿# ULACIT · Recursos del campus
 
-Portal visual y funcional en HTML5, CSS3 y JavaScript modular. Incluye portales de usuario y administrador, diseño adaptable y logo oficial. Rama `feat/gestion-equipos`, sin push ni cambios integrados a `main`.
+Portal visual y funcional en HTML5, CSS3 y JavaScript modular. Incluye portales de usuario y administrador, diseño adaptable y logo oficial. Propuesto en el PR #2; todavía no integrado a `main` ni a `develop`.
 
 ## Abrir
 
@@ -8,13 +8,12 @@ Requiere Node.js 22 o posterior. Desde esta carpeta:
 
 ```powershell
 npm ci
-npm run build
 npm run dev
 ```
 
 Abra **http://127.0.0.1:4173**. Si ya tiene el servidor abierto, ejecute `npm run build` y recargue. Después de modificar código, vuelva a compilar. No abra con `file://`.
 
-También puede ejecutar **`npm start`** para compilar e iniciar el servidor con un solo comando. El servidor permanece activo hasta detenerlo con Ctrl+C.
+Tanto **`npm run dev`** como **`npm start`** compilan antes de iniciar el servidor. El servidor permanece activo hasta detenerlo con Ctrl+C. No hay recompilación automática durante la sesión: después de editar, ejecute `npm run build` y recargue.
 
 ## Entrega de QA de la clase
 
