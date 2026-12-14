@@ -90,7 +90,7 @@ function navigate(next, push = true) {
 function login(message = '') {
   data = null;
   menuOpen = false;
-  root.innerHTML = `<div class="campus-login"><aside class="login-brand-panel">${brand()}<div class="login-brand-copy"><span class="login-rule"></span><p class="eyebrow">SERVICIOS DEL CAMPUS</p><h1>Su universidad.<br>Sus recursos.<br>Un solo portal.</h1><p>Equipos, espacios y experiencias para hacer realidad sus proyectos.</p></div><small>ULACIT · Gestión de recursos universitarios</small></aside><main id="main" class="campus-login-main"><div class="campus-login-card"><div class="login-kicker">BIENVENIDO A SU CAMPUS</div><h2>Iniciar sesión</h2><p>Acceda con su carnet para solicitar recursos<br class="desktop-only"> y consultar sus reservas y préstamos.</p><form id="campus-login-form"><label for="carnet">Número de carnet o correo</label><input id="carnet" name="carnet" autocomplete="username" placeholder="Ej. UL-2026-0001" required><label for="password">Contraseña</label><div class="password-field"><input id="password" name="password" type="password" autocomplete="current-password" required><button type="button" id="show-password" aria-label="Mostrar contraseña">Mostrar</button></div><p class="form-error" role="alert">${e(message)}</p><button class="button full" type="submit">Iniciar sesión </button></form><details class="local-accounts"><summary>Cuentas para probar esta versión local</summary><div><strong>Usuario</strong><span>UL-2026-0001</span><code>Usuario2026!</code></div><div><strong>Administrador</strong><span>UL-ADM-0001</span><code>Admin2026!</code></div><p>Son cuentas de ejemplo locales. No corresponden a carnets ni credenciales institucionales.</p></details><div class="local-explanation">${icon('info')}<p><strong>Versión local del proyecto</strong>Los datos se guardan en este navegador. No utiliza autenticación institucional ni se sincroniza entre computadoras.</p></div></div><small class="login-footnote">Reservas por fecha · Hasta 5 solicitudes activas por usuario</small></main></div>`;
+  root.innerHTML = `<div class="campus-login"><aside class="login-brand-panel">${brand()}<div class="login-brand-copy"><span class="login-rule"></span><p class="eyebrow">SERVICIOS DEL CAMPUS</p><h1>Gestión de recursos<br>universitarios.</h1><p>Solicitudes, reservas y control de préstamos.</p></div><small>ULACIT · Gestión de recursos universitarios</small></aside><main id="main" class="campus-login-main"><div class="campus-login-card"><div class="login-kicker">ACCESO AL SISTEMA</div><h2>Iniciar sesión</h2><p>Acceda con su carnet para solicitar recursos<br class="desktop-only"> y consultar sus reservas y préstamos.</p><form id="campus-login-form"><label for="carnet">Número de carnet o correo</label><input id="carnet" name="carnet" autocomplete="username" placeholder="Ej. UL-2026-0001" required><label for="password">Contraseña</label><div class="password-field"><input id="password" name="password" type="password" autocomplete="current-password" required><button type="button" id="show-password" aria-label="Mostrar contraseña">Mostrar</button></div><p class="form-error" role="alert">${e(message)}</p><button class="button full" type="submit">Iniciar sesión </button></form><details class="local-accounts"><summary>Cuentas para probar esta versión local</summary><div><strong>Usuario</strong><span>UL-2026-0001</span><code>Usuario2026!</code></div><div><strong>Administrador</strong><span>UL-ADM-0001</span><code>Admin2026!</code></div><p>Son cuentas de ejemplo locales. No corresponden a carnets ni credenciales institucionales.</p></details></div><small class="login-footnote">Reservas por fecha · Hasta 5 solicitudes activas por usuario</small></main></div>`;
   document.querySelector('#show-password').onclick = (event) => {
     const input = document.querySelector('#password');
     const show = input.type === 'password';
@@ -128,11 +128,11 @@ function render() {
     )
     .join(
       '',
-    )}</nav><div class="sidebar-support"><span>¿Cómo funciona?</span><small>Solicite por fecha. El administrador<br>revisará la disponibilidad.</small></div><button class="sidebar-logout" data-action="logout">${icon('logout')} Cerrar sesión</button></aside><div class="campus-workspace"><header class="campus-topbar"><button class="mobile-toggle" aria-label="Abrir menú" aria-expanded="${menuOpen}" data-action="menu">${icon('menu')}</button><strong>${isAdmin() ? 'Portal de Administración' : 'Portal de Usuario'}</strong><div class="topbar-account"><span class="role-chip">${icon('users')}${isAdmin() ? 'Administrador' : 'Usuario'}</span><div class="topbar-person"><strong>${e(profile().name)}</strong><small>${e(profile().carnet)}</small></div><span class="campus-avatar">${e(profile().name[0])}</span></div></header><div class="local-strip"><span><i></i> Versión local</span><span>Datos guardados en este navegador</span></div><main id="main" tabindex="-1" class="campus-main">${content()}</main><footer class="campus-footer"><span>ULACIT · Recursos del campus</span><span>Horario de Costa Rica · Reservas por días completos</span></footer></div></div>`;
+    )}</nav><div class="sidebar-support"><span>¿Cómo funciona?</span><small>Solicite por fecha. El administrador<br>revisará la disponibilidad.</small></div><button class="sidebar-logout" data-action="logout">${icon('logout')} Cerrar sesión</button></aside><div class="campus-workspace"><header class="campus-topbar"><button class="mobile-toggle" aria-label="Abrir menú" aria-expanded="${menuOpen}" data-action="menu">${icon('menu')}</button><strong>${isAdmin() ? 'Portal de Administración' : 'Portal de Usuario'}</strong><div class="topbar-account"><span class="role-chip">${icon('users')}${isAdmin() ? 'Administrador' : 'Usuario'}</span><div class="topbar-person"><strong>${e(profile().name)}</strong><small>${e(profile().carnet)}</small></div><span class="campus-avatar">${e(profile().name[0])}</span></div></header><main id="main" tabindex="-1" class="campus-main">${content()}</main><footer class="campus-footer"><span>ULACIT · Recursos del campus</span><span>Horario de Costa Rica · Reservas por días completos</span></footer></div></div>`;
   bind();
 }
 const heading = (title, subtitle, action = '') =>
-  `<div class="campus-heading"><div><p class="eyebrow">${isAdmin() ? 'ADMINISTRACIÓN DEL CAMPUS' : 'SU CAMPUS, A SU ALCANCE'}</p><h1>${title}</h1><p>${subtitle}</p></div>${action}</div>`;
+  `<div class="campus-heading"><div><p class="eyebrow">${isAdmin() ? 'ADMINISTRACIÓN DEL CAMPUS' : 'GESTIÓN DE RECURSOS'}</p><h1>${title}</h1><p>${subtitle}</p></div>${action}</div>`;
 function content() {
   if (page === 'home') return homeView();
   if (page === 'catalog') return catalogView();
@@ -155,9 +155,9 @@ function homeView() {
   const upcoming = data.requests
     .filter((r) => ['approved', 'pending', 'proposed'].includes(r.status) && r.end >= today())
     .sort((a, b) => a.start.localeCompare(b.start));
-  return `${heading('Inicio', isAdmin() ? 'Una vista general de las solicitudes y los recursos de la universidad.' : 'Gestione sus solicitudes y aproveche los recursos de la universidad.', isAdmin() ? `<a href="#requests" class="button">Revisar solicitudes </a>` : `<a href="#catalog" class="button">+ Nueva solicitud</a>`)}<section class="campus-welcome"><div><span class="eyebrow">${isAdmin() ? 'CENTRO DE GESTIÓN' : 'TODO LO QUE NECESITA PARA SU DÍA'}</span><h2>${isAdmin() ? 'Cada solicitud, en el lugar correcto.' : `¡Hola, ${e(profile().name.split(' ')[0])}!`}</h2><p>${isAdmin() ? 'Revise, apruebe o proponga una fecha alternativa. Mantenga los recursos en movimiento.' : 'Reserve un espacio, solicite un equipo o planee su próxima actividad.'}</p>${!isAdmin() ? `<span class="welcome-carnet">${icon('card')} Carnet ${e(profile().carnet)}</span>` : ''}</div><span class="welcome-calendar">${icon(isAdmin() ? 'box' : 'calendar')}</span></section><div class="campus-metrics">${isAdmin() ? metric('Por revisar', pending.length, 'clock', 'requests', 'Solicitudes pendientes') + metric('Préstamos activos', loans.length, 'box', 'loans', 'Por recibir de vuelta') + metric('Recursos registrados', data.resources.length, 'computers', 'inventory', 'Equipos y espacios') + metric('Fechas propuestas', proposals.length, 'calendar', 'requests', 'Esperando al usuario') : metric('Mis solicitudes', active.length, 'calendar', 'requests', 'De 5 activas permitidas') + metric('Préstamos activos', loans.length, 'box', 'loans', 'Equipos a su cargo') + metric('Fechas por confirmar', proposals.length, 'clock', 'requests', 'Revise las propuestas')}</div>${!isAdmin() && proposals.length ? `<div class="action-notice">${icon('calendar')}<div><strong>Tiene ${proposals.length} propuesta${proposals.length > 1 ? 's' : ''} de fecha alternativa</strong><p>El administrador encontró otra opción. Revísela para confirmar su reserva.</p></div><a href="#requests" class="text-button">Revisar propuestas</a></div>` : ''}<div class="home-columns"><section class="panel"><div class="campus-panel-title"><h2>${icon('calendar')}${isAdmin() ? 'Solicitudes recientes' : 'Mis próximas solicitudes'}</h2><a href="#requests">Ver todas</a></div>${requestPreview(isAdmin() ? [...data.requests].sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, 4) : upcoming.slice(0, 3))}</section><section class="panel ${isAdmin() ? '' : 'reservation-limit-panel'}"><div class="campus-panel-title"><h2>${icon(isAdmin() ? 'box' : 'info')}${isAdmin() ? 'Estado de los recursos' : 'Su cupo de solicitudes'}</h2></div>${isAdmin() ? `<div class="resource-summary"><div><span>En servicio</span><strong>${data.resources.filter((r) => r.status === 'available').length}</strong></div><div><span>En mantenimiento</span><strong>${data.resources.filter((r) => r.status === 'maintenance').length}</strong></div><a href="#inventory" class="button secondary full">Gestionar inventario</a></div>` : `<div class="limit-content"><strong>${count()}<span> / 5</span></strong><p>solicitudes activas</p><div class="limit-track">${Array.from({ length: 5 }, (_, i) => `<span class="${i < count() ? 'filled' : ''}"></span>`).join('')}</div><small>Se cuentan las pendientes, aprobadas, propuestas y los préstamos activos.</small><a href="#card" class="text-button">Ver mi carnet</a></div>`}</section></div>${
+  return `${heading('Inicio', isAdmin() ? 'Una vista general de las solicitudes y los recursos de la universidad.' : 'Consulte el estado de sus solicitudes y préstamos.', isAdmin() ? `<a href="#requests" class="button">Revisar solicitudes </a>` : `<a href="#catalog" class="button">+ Nueva solicitud</a>`)}<section class="campus-welcome"><div><span class="eyebrow">${isAdmin() ? 'CENTRO DE GESTIÓN' : 'RESUMEN DE ACTIVIDAD'}</span><h2>${isAdmin() ? 'Control de solicitudes' : `¡Hola, ${e(profile().name.split(' ')[0])}!`}</h2><p>${isAdmin() ? 'Solicitudes pendientes, disponibilidad y préstamos activos.' : 'Consulte recursos disponibles y gestione sus solicitudes.'}</p>${!isAdmin() ? `<span class="welcome-carnet">${icon('card')} Carnet ${e(profile().carnet)}</span>` : ''}</div><span class="welcome-calendar">${icon(isAdmin() ? 'box' : 'calendar')}</span></section><div class="campus-metrics">${isAdmin() ? metric('Por revisar', pending.length, 'clock', 'requests', 'Solicitudes pendientes') + metric('Préstamos activos', loans.length, 'box', 'loans', 'Por recibir de vuelta') + metric('Recursos registrados', data.resources.length, 'computers', 'inventory', 'Equipos y espacios') + metric('Fechas propuestas', proposals.length, 'calendar', 'requests', 'Esperando al usuario') : metric('Mis solicitudes', active.length, 'calendar', 'requests', 'De 5 activas permitidas') + metric('Préstamos activos', loans.length, 'box', 'loans', 'Equipos a su cargo') + metric('Fechas por confirmar', proposals.length, 'clock', 'requests', 'Revise las propuestas')}</div>${!isAdmin() && proposals.length ? `<div class="action-notice">${icon('calendar')}<div><strong>Tiene ${proposals.length} propuesta${proposals.length > 1 ? 's' : ''} de fecha alternativa</strong><p>El administrador encontró otra opción. Revísela para confirmar su reserva.</p></div><a href="#requests" class="text-button">Revisar propuestas</a></div>` : ''}<div class="home-columns"><section class="panel"><div class="campus-panel-title"><h2>${icon('calendar')}${isAdmin() ? 'Solicitudes recientes' : 'Mis próximas solicitudes'}</h2><a href="#requests">Ver todas</a></div>${requestPreview(isAdmin() ? [...data.requests].sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, 4) : upcoming.slice(0, 3))}</section><section class="panel ${isAdmin() ? '' : 'reservation-limit-panel'}"><div class="campus-panel-title"><h2>${icon(isAdmin() ? 'box' : 'info')}${isAdmin() ? 'Estado de los recursos' : 'Su cupo de solicitudes'}</h2></div>${isAdmin() ? `<div class="resource-summary"><div><span>En servicio</span><strong>${data.resources.filter((r) => r.status === 'available').length}</strong></div><div><span>En mantenimiento</span><strong>${data.resources.filter((r) => r.status === 'maintenance').length}</strong></div><a href="#inventory" class="button secondary full">Gestionar inventario</a></div>` : `<div class="limit-content"><strong>${count()}<span> / 5</span></strong><p>solicitudes activas</p><div class="limit-track">${Array.from({ length: 5 }, (_, i) => `<span class="${i < count() ? 'filled' : ''}"></span>`).join('')}</div><small>Se cuentan las pendientes, aprobadas, propuestas y los préstamos activos.</small><a href="#card" class="text-button">Ver mi carnet</a></div>`}</section></div>${
     !isAdmin()
-      ? `<section class="browse-section"><div class="results-heading"><h2>¿Qué necesita hoy?</h2><a href="#catalog" class="text-button">Explorar todo</a></div><div class="category-shortcuts">${Object.entries(
+      ? `<section class="browse-section"><div class="results-heading"><h2>Categorías de recursos</h2><a href="#catalog" class="text-button">Consultar catálogo</a></div><div class="category-shortcuts">${Object.entries(
           CATEGORY_LABELS,
         )
           .map(
@@ -259,7 +259,8 @@ function requestActions(r) {
   } else {
     if (r.status === 'proposed')
       html += button('proposal', r.id, 'Ver propuesta', 'button compact');
-    if (['pending', 'proposed'].includes(r.status)) html += button('edit', r.id, 'Modificar');
+    if (['pending', 'proposed', 'approved'].includes(r.status))
+      html += button('edit', r.id, 'Modificar');
     if (['pending', 'approved', 'proposed'].includes(r.status))
       html += button('cancel', r.id, 'Cancelar', 'text-button danger');
   }
@@ -307,8 +308,8 @@ function cardView(target = profile()) {
   const total = activeCount({ requests: data.requests }, target.id);
   return `${heading('Mi carnet', 'Su identificación dentro de este proyecto para solicitar recursos del campus.')}<div class="card-page"><section class="digital-card"><div class="digital-card-top">${brand()}<span>CARNET DEL PROYECTO</span></div><div class="digital-card-person"><span>${e(target.name[0])}</span><div><h2>${e(target.name)}</h2><p>${e(target.email)}</p><small>USUARIO · RECURSOS DEL CAMPUS</small></div></div><div class="digital-card-number"><span>NÚMERO ÚNICO DE CARNET</span><strong>${e(target.carnet)}</strong></div><div class="digital-card-bottom"><span>${target.active ? '● Carnet habilitado' : '● Carnet deshabilitado'}</span><span>Hasta 5 solicitudes activas</span></div></section><section class="panel card-help"><h2>Un carnet, todos los recursos</h2><p>Use este número para ingresar y consultar sus solicitudes. Su carnet es único y no cambia al cerrar sesión.</p><ul><li>Equipos: computadoras, audífonos y cargadores.</li><li>Espacios: salas, aulas y auditorio.</li><li>Parqueos de emergencia sujetos a revisión.</li></ul><div class="request-cap"><span>Solicitudes activas</span><strong>${total} / 5</strong></div><small>Identificación local del proyecto. No sustituye el carnet oficial de ULACIT.</small></section></div>`;
 }
-function historyView() {
-  const rows = data.history
+function historyRows() {
+  return data.history
     .filter(
       (h) =>
         (!filters.search ||
@@ -319,7 +320,10 @@ function historyView() {
         (!filters.to || dateFromInstant(h.at) <= filters.to),
     )
     .sort((a, b) => b.at.localeCompare(a.at));
-  return `${heading(isAdmin() ? 'Historial general' : 'Mi historial', 'Consulte el registro de solicitudes, respuestas, entregas y devoluciones.')}<section class="panel"><form id="history-filters" class="history-filters">${search('Buscar movimiento, recurso o carnet')}<label>Desde<input type="date" name="from" value="${e(filters.from || '')}"></label><label>Hasta<input type="date" name="to" value="${e(filters.to || '')}"></label><button class="button">Filtrar</button></form>${table(
+}
+function historyView() {
+  const rows = historyRows();
+  return `${heading(isAdmin() ? 'Historial general' : 'Mi historial', 'Consulte el registro de solicitudes, respuestas, entregas y devoluciones.', '<button class="button secondary" data-action="export">Exportar CSV</button>')}<section class="panel"><form id="history-filters" class="history-filters">${search('Buscar movimiento, recurso o carnet')}<label>Desde<input type="date" name="from" value="${e(filters.from || '')}"></label><label>Hasta<input type="date" name="to" value="${e(filters.to || '')}"></label><button class="button">Filtrar</button></form>${table(
     ['Fecha', 'Movimiento', 'Recurso', ...(isAdmin() ? ['Usuario / carnet'] : []), 'Detalle'],
     rows.map(
       (h) =>
@@ -504,6 +508,36 @@ function bind() {
     });
 }
 function action(key, id) {
+  if (key === 'export') {
+    const rows = [
+      ['Fecha', 'Movimiento', 'Recurso', 'Carnet', 'Detalle'],
+      ...historyRows().map((h) => [
+        dateFromInstant(h.at),
+        h.action,
+        resource(h.resource_id)?.name || 'Cuenta de usuario',
+        person(h.user_id)?.carnet || '',
+        h.details,
+      ]),
+    ];
+    const csv = rows
+      .map((row) =>
+        row
+          .map((value) => {
+            let text = String(value || '');
+            if (/^[=+@\-\t\r]/.test(text)) text = "'" + text;
+            return '"' + text.replaceAll('"', '""') + '"';
+          })
+          .join(','),
+      )
+      .join('\r\n');
+    const url = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'historial-ulacit.csv';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    return;
+  }
   const row = data.requests.find((r) => r.id === id),
     eq = data.resources.find((r) => r.id === id);
   if (key === 'logout') {
@@ -641,3 +675,16 @@ try {
 } catch (error) {
   root.innerHTML = `<main id="main" class="startup-error"><h1>No se pudo abrir el portal local</h1><p>${e(error.message)}</p><p>Compruebe que el navegador permita almacenamiento local y abra el sitio desde localhost. No se han borrado datos existentes.</p></main>`;
 }
+
+// Volver al acceso cuando vence la sesión local, sin borrar solicitudes.
+setInterval(() => {
+  if (!data || !store) return;
+  try {
+    if (!store.session()) {
+      document.querySelector('#modal').close();
+      login('La sesión terminó. Inicie sesión nuevamente.');
+    }
+  } catch (error) {
+    login(error.message);
+  }
+}, 15000);

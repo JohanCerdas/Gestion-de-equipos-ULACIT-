@@ -1,3 +1,5 @@
+> Documento histórico. El alcance vigente es la aplicación local sin Supabase descrita en [ENTREGA-LOCAL.md](ENTREGA-LOCAL.md). Las tareas de backend y las dos interfaces separadas ya no aplican.
+
 # Activar acceso real y cuentas iniciales
 
 > **Documentación del flujo anterior:** el portal actual en `src/campus/` usa cuentas y persistencia locales y amplía el proceso con carnets, recursos, aprobación y propuestas por días. Esta guía se conserva como referencia del trabajo previo de Supabase; completarla no conecta el portal nuevo. Consulte el README actual para abrirlo y probarlo sin configurar un backend.

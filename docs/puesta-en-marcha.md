@@ -1,3 +1,5 @@
+> Documento histórico. El alcance vigente es la aplicación local sin Supabase descrita en [ENTREGA-LOCAL.md](ENTREGA-LOCAL.md). Las tareas de backend y las dos interfaces separadas ya no aplican.
+
 # Puesta en marcha
 
 Ejecutar `npm ci` y `npm run dev` en VS Code. La aplicación utiliza datos ficticios locales.

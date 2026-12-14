@@ -13,30 +13,29 @@ npm run dev
 
 Abrir la dirección local que muestra Vite. En VS Code también se puede ejecutar la tarea **Iniciar aplicación**.
 
-## Estado de esta entrega
+## Aplicación académica local
 
-El panel original permanece en `/index.html`: catálogo, reservas por hora, préstamos, devoluciones, historial y exportación CSV.
+No requiere Supabase, cuentas externas ni variables de entorno. `index.html` y `campus.html` abren la misma aplicación, con el mismo inventario, solicitudes, usuarios e historial. La regla común es reservar por días completos con aprobación administrativa.
 
-El menú **Solicitudes del campus** abre `/campus.html`, con el aporte de Fabricio: acceso con carnet, solicitudes por día, revisión administrativa, fechas alternativas, espacios, eventos, parqueo de emergencia y administración de recursos. El enlace superior permite regresar al panel original.
-
-Ambas pantallas se ejecutan con `npm run dev` y se publican juntas con `npm run build`. Sus datos locales se guardan por separado para conservar las reglas por hora y por día: una operación de un módulo no modifica el otro.
-
-Cuentas ficticias del portal del campus:
-
-- Administrador: `UL-ADM-0001` / `Admin2026!`.
 - Usuario: `UL-2026-0001` / `Usuario2026!`.
+- Administrador: `UL-ADM-0001` / `Admin2026!`.
 
-**Pendiente:** conectar las pantallas a Supabase y a autenticación real. Las cuentas y datos actuales son locales al navegador. Se incorporaron las RPC y pruebas SQL de Fabricio, pero no se ha desplegado una base remota.
+Incluye creación y edición de recursos, mantenimiento, cuentas locales, solicitudes, modificación, cancelación, revisión, fechas alternativas, entrega, devolución con daños, historial filtrable y exportación CSV. Una solicitud aprobada que se modifica vuelve a pendiente; una edición inválida conserva la solicitud anterior.
 
-## Validación
+Las cuentas sirven para representar roles en la clase. La sesión dura cuatro horas y se puede cerrar desde el menú. Los datos se conservan en el navegador para facilitar las demostraciones; no se sincronizan entre computadoras. Los permisos locales no son seguridad de servidor.
+
+El panel anterior se conserva como referencia en `legacy.html` y `src/main.js`, fuera de la aplicación publicada. Sus datos anteriores no se eliminan ni se mezclan automáticamente con solicitudes por días. El código SQL y los adaptadores antiguos son referencias históricas, no requisitos pendientes.
+
+## Verificación
 
 ```bash
 npm run format:check
 npm run check
 npx playwright install chromium
 npm run test:e2e
-npm run test:db
 ```
+
+Las pruebas de navegador se ejecutan sobre la compilación final de Vite, en escritorio y móvil. Ver [matriz de pruebas](docs/ENTREGA-LOCAL.md).
 
 ## Flujo de trabajo: solo develop y main
 
@@ -54,7 +53,7 @@ npm run test:db
 - [Arquitectura y límites de la demo](docs/arquitectura.md)
 - [Plan del equipo y criterios de entrega](docs/plan-equipo.md)
 - [Puesta en marcha y configuración remota](docs/puesta-en-marcha.md)
-- [Base de datos y pruebas SQL](supabase/README.md)
+- [SQL histórico, fuera del alcance](supabase/README.md)
 
 ## Integridad académica
 

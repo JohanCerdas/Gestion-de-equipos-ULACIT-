@@ -1,3 +1,5 @@
+> Documento histórico. El alcance vigente es la aplicación local sin Supabase descrita en [ENTREGA-LOCAL.md](ENTREGA-LOCAL.md). Las tareas de backend y las dos interfaces separadas ya no aplican.
+
 # Integración en develop
 
 Fecha: 13 de diciembre de 2026.

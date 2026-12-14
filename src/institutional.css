@@ -1,0 +1,103 @@
+/* Presentación institucional: superficies neutras y jerarquía uniforme. */
+:root {
+  --purple: #51316f;
+  --dark: #291d3b;
+  --border: #e3e5eb;
+  --muted: #646574;
+}
+body {
+  background: #f5f6fa;
+}
+.campus-sidebar {
+  background: #291d3b;
+}
+.campus-main {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 32px;
+}
+.campus-heading h1 {
+  font-size: 30px;
+  letter-spacing: -0.8px;
+}
+.campus-heading .eyebrow {
+  letter-spacing: 1.7px;
+  font-size: 10px;
+}
+.campus-heading p {
+  max-width: 650px;
+}
+.campus-welcome {
+  display: none;
+}
+.panel,
+.campus-resource-card,
+.campus-metric {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #241b3505;
+}
+.campus-metrics {
+  gap: 16px;
+}
+.campus-metric {
+  background: #fff;
+}
+.campus-topbar {
+  background: white;
+  border-bottom: 1px solid var(--border);
+}
+.button {
+  border-radius: 7px;
+  box-shadow: none;
+}
+.resource-picture {
+  background: #f2f0f6;
+}
+.login-brand-panel {
+  background: #291d3b;
+}
+.login-brand-copy h1 {
+  font-size: clamp(32px, 3.4vw, 52px);
+  line-height: 1.14;
+  letter-spacing: -1.5px;
+}
+.login-brand-copy p {
+  max-width: 370px;
+}
+.campus-login-card {
+  max-width: 440px;
+}
+.campus-login-main {
+  background: #fafbfc;
+}
+.local-accounts {
+  border-radius: 8px;
+}
+.campus-footer {
+  color: #626271;
+}
+table th {
+  background: #f7f8fb;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+}
+table td {
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+tbody tr:hover {
+  background: #faf9fc;
+}
+@media (max-width: 760px) {
+  .campus-main {
+    padding: 20px 16px;
+  }
+  .campus-heading h1 {
+    font-size: 25px;
+  }
+  .campus-heading {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+}

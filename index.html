@@ -2,19 +2,23 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#2f2049" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#30164c" />
     <meta
       name="description"
-      content="Gestión de equipos, reservas y préstamos. Proyecto académico ULACIT."
+      content="Proyecto académico local: solicitudes, reservas y préstamos de recursos del campus ULACIT."
     />
-    <title>ULACIT · Gestión de equipos</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Recursos del campus · ULACIT</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+    <link rel="stylesheet" href="./src/campus.css" />
+    <link rel="stylesheet" href="./src/qa-polish.css" />
+    <link rel="stylesheet" href="./src/institutional.css" />
   </head>
   <body>
-    <div id="app"></div>
+    <a class="skip" href="#main">Saltar al contenido</a>
+    <div id="app"><main id="main" class="loading" aria-live="polite">Cargando portal…</main></div>
     <div id="toast" role="status" aria-live="polite"></div>
     <dialog id="modal" aria-labelledby="modal-title"></dialog>
-    <script type="module" src="/src/main.js"></script>
+    <script type="module" src="./src/campus/portal.js"></script>
   </body>
 </html>

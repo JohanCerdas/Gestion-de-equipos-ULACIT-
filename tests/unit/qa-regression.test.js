@@ -99,7 +99,7 @@ describe('QA-ES transiciones y permisos locales', () => {
     await api.finish(row.id);
     expect(api.load().requests.find((r) => r.id === row.id).status).toBe('completed');
   });
-  test('QA-ES-01 editar conserva cupo; cambiar recurso requiere disponibilidad; aprobada no se edita', async () => {
+  test('QA-ES-01 editar conserva cupo y una aprobada vuelve a revisión', async () => {
     const { api } = await setup();
     const id = await api.saveRequest(request());
     await api.saveRequest({ ...request(), id, purpose: 'Motivo actualizado' });
@@ -110,7 +110,13 @@ describe('QA-ES transiciones y permisos locales', () => {
     await expect(api.review(id, 'approve')).rejects.toThrow('ya está aprobada');
     expect(api.load().history).toHaveLength(n);
     await api.signIn('UL-2026-0001', 'Usuario2026!');
-    await expect(api.saveRequest({ ...request(), id })).rejects.toThrow('Solo puede modificar');
+    await expect(api.saveRequest({ ...request(), id, start: addDays(-1) })).rejects.toThrow(
+      'pasado',
+    );
+    expect(api.load().requests.find((r) => r.id === id).status).toBe('approved');
+    await api.saveRequest({ ...request(), id });
+    expect(api.load().requests.find((r) => r.id === id).status).toBe('pending');
+    expect(api.load().requests.filter((r) => r.id === id)).toHaveLength(1);
   });
   test('QA-ES-02 propuesta deja de estar disponible antes de aceptarse', async () => {
     const { api } = await setup('admin');

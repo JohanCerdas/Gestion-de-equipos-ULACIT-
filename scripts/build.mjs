@@ -16,6 +16,7 @@ await build({
 await copyFile('src/styles.css', `${output}/styles.css`);
 await copyFile('src/campus.css', `${output}/campus.css`);
 await copyFile('src/qa-polish.css', `${output}/qa-polish.css`);
+await copyFile('src/institutional.css', `${output}/institutional.css`);
 let html = await readFile('campus.html', 'utf8');
 await writeFile(
   `${output}/index.html`,
@@ -23,7 +24,8 @@ await writeFile(
     .replace('./src/campus/portal.js', './app.js')
     .replace('./src/styles.css', './styles.css')
     .replace('./src/campus.css', './campus.css')
-    .replace('./src/qa-polish.css', './qa-polish.css'),
+    .replace('./src/qa-polish.css', './qa-polish.css')
+    .replace('./src/institutional.css', './institutional.css'),
 );
 await cp('assets', `${output}/assets`, { recursive: true });
 console.log(

@@ -12,6 +12,7 @@ import {
 import { parseState, readStored, writeStored } from './storage.js';
 export const STORAGE_KEY = 'ulacit-campus-v1';
 const SESSION_KEY = 'ulacit-campus-session-v1';
+const EXPIRY_KEY = 'ulacit-campus-session-expires';
 const uuid = () => crypto.randomUUID();
 const cleanProfile = ({ hash: _hash, salt: _salt, ...profile }) => profile;
 async function hashPassword(password, salt) {
@@ -41,6 +42,10 @@ export function createCampusStore(storage = localStorage, session = sessionStora
     return parseState(raw);
   }
   const identity = (state) => {
+    if (Date.now() >= Number(session.getItem(EXPIRY_KEY) || 0)) {
+      profileId = null;
+      throw new Error('La sesión terminó. Inicie sesión nuevamente.');
+    }
     const p = state.profiles.find((p) => p.id === profileId && p.active);
     if (!p) throw new Error('Su carnet está inactivo o la sesión terminó.');
     return p;
@@ -108,6 +113,7 @@ export function createCampusStore(storage = localStorage, session = sessionStora
       if (!p || !p.active || (await hashPassword(password, p.salt)) !== p.hash)
         throw new Error('Carnet o contraseña incorrectos, o cuenta inactiva.');
       try {
+        session.setItem(EXPIRY_KEY, String(Date.now() + 4 * 60 * 60 * 1000));
         session.setItem(SESSION_KEY, p.id);
       } catch {
         throw new Error('No se puede guardar la sesión. Habilite los datos del sitio.');
@@ -118,9 +124,14 @@ export function createCampusStore(storage = localStorage, session = sessionStora
     signOut() {
       profileId = null;
       session.removeItem(SESSION_KEY);
+      session.removeItem(EXPIRY_KEY);
     },
     session() {
       if (!profileId) return null;
+      if (Date.now() >= Number(session.getItem(EXPIRY_KEY) || 0)) {
+        this.signOut();
+        return null;
+      }
       const state = read();
       if (!state.profiles.some((p) => p.id === profileId && p.active)) {
         this.signOut();
@@ -156,8 +167,10 @@ export function createCampusStore(storage = localStorage, session = sessionStora
         const resource = getResource(state, input.resource_id);
         if (resource.status !== 'available') throw new Error('Este recurso está en mantenimiento.');
         let row = input.id && getRequest(state, input.id, p);
-        if (row && !['pending', 'proposed'].includes(row.status))
-          throw new Error('Solo puede modificar solicitudes pendientes o con fecha alternativa.');
+        if (row && !['pending', 'proposed', 'approved'].includes(row.status))
+          throw new Error(
+            'Solo puede modificar solicitudes pendientes, aprobadas o con fecha alternativa.',
+          );
         if (!row && activeCount(state, p.id) >= 5)
           throw new Error(
             'Ya tiene 5 solicitudes activas. Cancele o finalice una antes de crear otra.',
